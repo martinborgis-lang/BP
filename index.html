@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vales Production — Business Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a09;
+  --bg2:#141110;
+  --panel:#191513;
+  --ink:#f4ede4;
+  --muted:#a59a8c;
+  --gold:#c8a04e;
+  --gold-soft:#e0c178;
+  --velvet:#7a1f25;
+  --velvet-deep:#4a1216;
+  --line:rgba(200,160,78,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter Tight',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(122,31,37,.22),transparent 70%);
+}
+/* grain */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px;position:relative;z-index:3}
+h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:400;letter-spacing:-.01em}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:18px;
+}
+.muted{color:var(--muted)}
+.gold{color:var(--gold-soft)}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:90px 0 60px;position:relative;
+}
+.curtain{
+  position:absolute;top:0;left:0;right:0;height:100%;z-index:-1;overflow:hidden;
+}
+.curtain svg{position:absolute;top:0;left:50%;transform:translateX(-50%);min-width:1200px;height:100%;opacity:.5}
+.logo-mark{
+  width:62px;height:62px;margin-bottom:28px;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--gold);border-radius:50%;
+  font-family:'Fraunces',serif;font-size:1.7rem;color:var(--gold-soft);
+  box-shadow:0 0 40px rgba(200,160,78,.25);
+}
+.hero h1{
+  font-size:clamp(2.9rem,11vw,4.6rem);line-height:.98;margin-bottom:22px;
+}
+.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.hero .lead{font-size:1.12rem;color:var(--muted);max-width:30rem;margin-bottom:36px}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
+  background:linear-gradient(135deg,var(--gold),var(--gold-soft));
+  color:#1a1410;font-weight:600;padding:15px 26px;border-radius:40px;
+  text-decoration:none;font-size:.95rem;
+  box-shadow:0 10px 30px rgba(200,160,78,.25);transition:transform .3s,box-shadow .3s;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(200,160,78,.4)}
+.hero-meta{
+  margin-top:44px;display:flex;gap:26px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);
+}
+.hero-meta b{color:var(--ink);font-weight:600;display:block;font-size:1.4rem;font-family:'Fraunces',serif}
+
+/* ---------- SECTIONS ---------- */
+section{padding:74px 0;position:relative}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:0 22px}
+h2.title{font-size:clamp(2rem,7vw,2.9rem);line-height:1.05;margin-bottom:20px}
+h2.title em{font-style:italic;color:var(--gold-soft)}
+.section-lead{color:var(--muted);font-size:1.05rem;margin-bottom:34px;max-width:34rem}
+p+p{margin-top:16px}
+.body p{color:#d8cfc2}
+
+/* cards */
+.card{
+  background:linear-gradient(160deg,var(--panel),var(--bg2));
+  border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin-bottom:16px;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;width:3px;height:100%;
+  background:linear-gradient(var(--gold),transparent);
+}
+.card h3{font-size:1.25rem;margin-bottom:8px;color:var(--ink)}
+.card p{color:var(--muted);font-size:.95rem}
+
+/* stat grid */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0}
+.stat{
+  background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px 18px;
+}
+.stat .n{font-family:'Fraunces',serif;font-size:2rem;color:var(--gold-soft);line-height:1}
+.stat .l{font-size:.8rem;color:var(--muted);margin-top:8px}
+.src{font-size:.72rem;color:#6b6258;margin-top:18px;font-style:italic}
+
+/* revenue list */
+.rev{list-style:none}
+.rev li{
+  display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start;
+}
+.rev li:last-child{border-bottom:none}
+.rev .pct{
+  font-family:'Fraunces',serif;color:var(--gold-soft);font-size:1.15rem;
+  min-width:54px;flex-shrink:0;
+}
+.rev .d b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.rev .d span{font-size:.88rem;color:var(--muted)}
+
+/* clubs */
+.club{
+  background:linear-gradient(160deg,var(--panel),var(--bg2));
+  border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:13px;
+  cursor:pointer;transition:border-color .3s,transform .3s;
+}
+.club:hover{border-color:var(--gold);transform:translateX(4px)}
+.club-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.club-head h3{font-size:1.15rem;color:var(--ink)}
+.club .arr{font-size:.7rem;color:var(--gold);margin-bottom:3px;letter-spacing:.1em}
+.club .addr{font-size:.82rem;color:var(--muted);margin-top:2px}
+.club .det{
+  max-height:0;overflow:hidden;transition:max-height .4s ease,margin .4s ease,opacity .3s;
+  opacity:0;
+}
+.club.open .det{max-height:240px;margin-top:14px;opacity:1}
+.club .det p{font-size:.9rem;color:#cfc6b9;padding-top:12px;border-top:1px solid var(--line)}
+.tag{
+  display:inline-block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold-soft);border:1px solid var(--line);border-radius:30px;
+  padding:4px 11px;margin-top:12px;margin-right:6px;
+}
+.chev{transition:transform .4s;color:var(--gold);font-size:1.1rem;flex-shrink:0}
+.club.open .chev{transform:rotate(45deg)}
+
+/* calendar */
+.cal{display:flex;flex-direction:column;gap:0}
+.cal-row{
+  display:grid;grid-template-columns:78px 1fr;gap:16px;padding:16px 0;
+  border-bottom:1px solid var(--line);
+}
+.cal-row:last-child{border-bottom:none}
+.cal-date{
+  font-family:'Fraunces',serif;color:var(--gold-soft);font-size:.95rem;line-height:1.2;
+}
+.cal-date span{display:block;font-size:.72rem;color:var(--muted);font-family:'Inter Tight'}
+.cal-ev b{display:block;color:var(--ink);font-weight:600;font-size:.95rem}
+.cal-ev span{font-size:.82rem;color:var(--muted)}
+.cal-blackout{
+  background:linear-gradient(135deg,var(--velvet-deep),rgba(74,18,22,.4));
+  border:1px solid rgba(122,31,37,.45);border-radius:14px;padding:18px 20px;margin:18px 0;
+}
+.cal-blackout b{color:var(--gold-soft);font-family:'Fraunces',serif;font-size:1.05rem}
+.cal-blackout p{font-size:.88rem;color:#d8b8b8;margin-top:4px}
+
+/* financials table */
+.fin{width:100%;border-collapse:collapse;margin-top:6px;font-size:.92rem}
+.fin th,.fin td{padding:13px 8px;text-align:right;border-bottom:1px solid var(--line)}
+.fin th:first-child,.fin td:first-child{text-align:left}
+.fin thead th{color:var(--gold-soft);font-family:'Fraunces',serif;font-weight:500;font-size:.85rem}
+.fin tbody td{color:#d8cfc2}
+.fin tbody tr:last-child td{border-bottom:none;font-weight:600;color:var(--ink)}
+.fin tbody tr:last-child{border-top:1.5px solid var(--gold)}
+
+/* team */
+.team{display:grid;gap:16px}
+.member{
+  background:linear-gradient(160deg,var(--panel),var(--bg2));
+  border:1px solid var(--line);border-radius:18px;padding:26px 24px;
+}
+.member .role{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.member h3{font-size:1.4rem;margin-bottom:10px}
+.member ul{list-style:none;margin-top:14px}
+.member li{font-size:.92rem;color:var(--muted);padding:7px 0 7px 22px;position:relative}
+.member li::before{content:"▸";position:absolute;left:0;color:var(--gold)}
+
+/* closing */
+.closing{text-align:center;padding:90px 0}
+.closing h2{font-size:clamp(2rem,8vw,3rem);margin-bottom:18px}
+.closing .lead{color:var(--muted);max-width:30rem;margin:0 auto 30px}
+.disclaimer{
+  font-size:.78rem;color:#6b6258;font-style:italic;max-width:32rem;margin:40px auto 0;
+  padding-top:24px;border-top:1px solid var(--line);
+}
+footer{text-align:center;padding:36px 0 60px;color:#54493f;font-size:.78rem}
+footer .lm{color:var(--gold);font-family:'Fraunces',serif;font-style:italic}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+@media(min-width:680px){
+  .team{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="curtain" aria-hidden="true">
+    <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMin slice">
+      <defs>
+        <linearGradient id="v" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7a1f25"/><stop offset="1" stop-color="#2a0a0c"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#v)" opacity=".9">
+        <path d="M0 0h120v640q-30 40-60 0V0z"/><path d="M120 0h120v600q-30 50-60 0V0z"/>
+        <path d="M240 0h120v660q-30 40-60 0V0z"/><path d="M360 0h120v600q-30 50-60 0V0z"/>
+        <path d="M480 0h120v650q-30 40-60 0V0z"/><path d="M600 0h120v600q-30 50-60 0V0z"/>
+        <path d="M720 0h120v660q-30 40-60 0V0z"/><path d="M840 0h120v600q-30 50-60 0V0z"/>
+        <path d="M960 0h120v640q-30 50-60 0V0z"/><path d="M1080 0h120v610q-30 50-60 0V0z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="logo-mark reveal">V</div>
+    <p class="eyebrow reveal d1">Business Plan · 2026 · Confidentiel(ish)</p>
+    <h1 class="reveal d1">Vales<br>Production<em>.</em></h1>
+    <p class="lead reveal d2">L'agence qui repère les talents du stand-up dans les comedy clubs — avant tout le monde — et les amène jusqu'au grand écran.</p>
+    <a href="#pitch" class="cta reveal d3">Découvrir le projet →</a>
+    <div class="hero-meta reveal d3">
+      <div><b>2 000 €</b>capital de départ</div>
+      <div><b>Paris</b>puis la francophonie</div>
+      <div><b>360°</b>du micro au plateau ciné</div>
+    </div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- PITCH -->
+<section id="pitch">
+  <div class="wrap body">
+    <p class="eyebrow reveal">01 — La vision</p>
+    <h2 class="title reveal">Du <em>micro ouvert</em><br>au grand écran.</h2>
+    <p class="section-lead reveal d1">Chaque soir à Paris, des dizaines de talents bruts montent sur scène pour cinq minutes. Certains sont les têtes d'affiche de demain. Personne ne les structure assez tôt.</p>
+    <div class="reveal d2">
+      <p>Vales Production est une <span class="gold">agence de talents</span> nouvelle génération. Notre métier : identifier les humoristes émergents au stade le plus précoce — la scène ouverte — puis les accompagner sur toute leur trajectoire : spectacle, captation, et surtout passage vers le <span class="gold">cinéma et les séries</span>.</p>
+      <p>Le modèle s'inspire d'un centre de formation de football : on ne rachète pas une star à prix d'or, on signe le joueur à 17 ans. Appliqué à l'humour, ça veut dire repérer avant que les grosses agences parisiennes ne raflent tout.</p>
+      <p class="muted" style="font-size:.9rem;margin-top:22px">Petite note d'héritage : Monsieur Vales a fait fortune en signant des gens qui n'avaient aucun projet d'avenir. Nous, on va essayer de le faire avec des gens qui ont le brevet des collèges.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MARCHÉ -->
+<section id="marche">
+  <div class="wrap body">
+    <p class="eyebrow reveal">02 — Étude de marché</p>
+    <h2 class="title reveal">Le rire est <em>un marché</em><br>en pleine expansion.</h2>
+    <p class="section-lead reveal d1">Le stand-up est passé en dix ans d'une niche à un pilier du divertissement français. Les salles se multiplient, les plateformes signent des specials, et le vivier de talents n'a jamais été aussi profond.</p>
+    <div class="stats reveal d2">
+      <div class="stat"><div class="n">+30</div><div class="l">comedy clubs & scènes à Paris</div></div>
+      <div class="stat"><div class="n">2008</div><div class="l">ouverture du Jamel Comedy Club, acte fondateur</div></div>
+      <div class="stat"><div class="n">5–7</div><div class="l">humoristes par plateau, chaque soir</div></div>
+      <div class="stat"><div class="n">15</div><div class="l">saisons du Jamel Comedy Club sur Canal+</div></div>
+    </div>
+    <div class="card reveal d2" style="margin-top:22px">
+      <h3>Une demande structurelle des diffuseurs</h3>
+      <p>Netflix, Canal+, Prime Video et le cinéma français cherchent en permanence de nouveaux visages comiques. Le stand-up est devenu le premier filtre de recrutement d'acteurs : drôles, à l'aise face public, déjà rodés à l'écriture.</p>
+    </div>
+    <div class="card reveal d3">
+      <h3>Un sourcing encore artisanal</h3>
+      <p>Le repérage se fait surtout au bouche-à-oreille et sur Instagram. Aucune agence ne couvre méthodiquement les scènes ouvertes parisiennes ET provinciales. C'est exactement le trou dans la raquette que Vales occupe.</p>
+    </div>
+    <p class="src reveal">Sources : Ville de Paris, Paris Zigzag, Topito, presse spécialisée (2025–2026). Chiffres consolidés à des fins de pitch ; aucune licorne n'a été blessée pendant l'estimation.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MODÈLE ÉCO -->
+<section id="modele">
+  <div class="wrap body">
+    <p class="eyebrow reveal">03 — Modèle économique</p>
+    <h2 class="title reveal">Une agence,<br><em>quatre robinets</em> de revenus.</h2>
+    <p class="section-lead reveal d1">Le cœur du modèle : signer le talent tôt, en exclusivité, et capter une commission sur l'ensemble de sa carrière (logique « 360° »).</p>
+    <ul class="rev reveal d2">
+      <li><span class="pct">15 %</span><div class="d"><b>Commission scène & spectacle</b><span>Cachets de plateaux, premières parties, tournée du one-(wo)man-show produit en interne.</span></div></li>
+      <li><span class="pct">10 %</span><div class="d"><b>Placement ciné & séries</b><span>Mise en relation et négociation des rôles (acteur, voix, apparitions). Le segment le plus rémunérateur à terme.</span></div></li>
+      <li><span class="pct">20 %</span><div class="d"><b>Captations & specials</b><span>Production déléguée de specials vendus aux plateformes. Marge + actif réutilisable.</span></div></li>
+      <li><span class="pct">∞</span><div class="d"><b>Droits dérivés & contenu</b><span>Extraits réseaux sociaux, podcasts, marques. Le talent devient une mini-media-company, on en gère les droits.</span></div></li>
+    </ul>
+    <div class="card reveal d3">
+      <h3>L'actif, c'est l'exclusivité signée tôt</h3>
+      <p>Un contrat d'exclusivité signé sur un talent à fort potentiel, avant qu'il ne soit courtisé, est l'équivalent d'une option d'achat. Coût d'acquisition quasi nul aujourd'hui, valeur potentiellement très élevée demain.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOURNÉE -->
+<section id="tournee">
+  <div class="wrap body">
+    <p class="eyebrow reveal">04 — Stratégie de développement</p>
+    <h2 class="title reveal">Paris d'abord.<br>Puis <em>on prend la route.</em></h2>
+    <p class="section-lead reveal d1">Paris est notre terrain de chasse initial : densité maximale de scènes, accès facile. Mais c'est aussi le marché le plus disputé.</p>
+    <div class="reveal d2">
+      <p>La phase 2 consiste à <span class="gold">partir en tournée de repérage</span> : Lyon, Marseille, Bordeaux, Lille, puis la francophonie — Bruxelles, Genève, Lausanne, et le Festival Juste pour Rire à Montréal.</p>
+      <p>L'idée business derrière n'est pas le tourisme : en province et à l'étranger, les talents sont <span class="gold">moins courtisés, donc moins chers à signer</span>, et le bassin francophone élargit massivement le vivier. On va chercher la pépite là où la concurrence n'a pas encore mis les pieds — exactement comme un recruteur va scouter un junior dans un championnat secondaire avant les gros clubs.</p>
+    </div>
+    <div class="stats reveal d3" style="grid-template-columns:1fr 1fr;margin-top:8px">
+      <div class="stat"><div class="n">Phase 1</div><div class="l">Paris intra-muros — maillage des 30+ scènes</div></div>
+      <div class="stat"><div class="n">Phase 2</div><div class="l">Tournée FR + francophonie (Belgique, Suisse, Québec)</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLUBS -->
+<section id="clubs">
+  <div class="wrap body">
+    <p class="eyebrow reveal">05 — Recensement</p>
+    <h2 class="title reveal">Les comedy clubs<br>de <em>Paris.</em></h2>
+    <p class="section-lead reveal d1">Notre carte du terrain de chasse. Touchez une carte pour les détails de repérage.</p>
+    <div id="clublist"></div>
+    <p class="src reveal">Jours et adresses indicatifs (susceptibles d'évoluer selon la programmation). À vérifier au moment de chaque visite — les comiques sont ponctuels, les programmations beaucoup moins.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CALENDRIER -->
+<section id="calendrier">
+  <div class="wrap body">
+    <p class="eyebrow reveal">06 — Plan de visite</p>
+    <h2 class="title reveal">Le calendrier<br>de <em>repérage.</em></h2>
+    <p class="section-lead reveal d1">Campagne de scouting étalée sur juin et juillet 2026, calibrée sur les soirs de scène ouverte et les disponibilités de l'équipe.</p>
+    <div class="cal reveal d2" id="cal-pre"></div>
+    <div class="cal-blackout reveal d2">
+      <b>14 → 30 juin · Relâche stratégique</b>
+      <p>Lucie indisponible (affaires personnelles d'envergure internationale, probablement). Repérage en pause : on en profite pour digérer les notes, relancer les talents repérés et préparer la phase tournée. Martin reste sur le pont côté data & contrats.</p>
+    </div>
+    <div class="cal reveal d3" id="cal-post"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINANCES -->
+<section id="finances">
+  <div class="wrap body">
+    <p class="eyebrow reveal">07 — Prévisionnel financier</p>
+    <h2 class="title reveal">Les chiffres,<br><em>sans rire.</em></h2>
+    <p class="section-lead reveal d1">Démarrage en micro-structure, deux associés, 2 000 € de capital (1 000 € chacun). Croissance prudente, financée par le chiffre d'affaires, sans levée externe les deux premières années.</p>
+    <table class="fin reveal d2">
+      <thead><tr><th>Poste</th><th>An 1</th><th>An 2</th><th>An 3</th></tr></thead>
+      <tbody>
+        <tr><td>Talents sous contrat</td><td>3</td><td>8</td><td>15</td></tr>
+        <tr><td>Revenus commission scène</td><td>9 k€</td><td>34 k€</td><td>78 k€</td></tr>
+        <tr><td>Placement ciné/série</td><td>4 k€</td><td>22 k€</td><td>61 k€</td></tr>
+        <tr><td>Specials & dérivés</td><td>2 k€</td><td>14 k€</td><td>42 k€</td></tr>
+        <tr><td>Chiffre d'affaires</td><td>15 k€</td><td>70 k€</td><td>181 k€</td></tr>
+      </tbody>
+    </table>
+    <div class="card reveal d3" style="margin-top:24px">
+      <h3>Structure de coûts (An 1)</h3>
+      <p>Déplacements & entrées en clubs (~3 k€), frais juridiques / contrats (~1,5 k€), site & outils (~0,5 k€), marketing & réseaux (~1 k€). Rémunération des associés : symbolique la première année — on se paie en applaudissements et en parts.</p>
+    </div>
+    <p class="src reveal">Prévisionnel volontairement prudent. An 1 ≈ preuve de concept, An 3 ≈ premier talent qui décroche un vrai rôle. Si un seul signe chez Netflix, ce tableau devient une œuvre de fiction (dans le bon sens).</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ÉQUIPE -->
+<section id="equipe">
+  <div class="wrap body">
+    <p class="eyebrow reveal">08 — Répartition des tâches</p>
+    <h2 class="title reveal">Qui fait <em>quoi.</em></h2>
+    <p class="section-lead reveal d1">Deux associés, deux pôles complémentaires : le flair artistique et la machine derrière.</p>
+    <div class="team">
+      <div class="member reveal d2">
+        <div class="role">Co-fondatrice · CEO</div>
+        <h3>Lucie Vales</h3>
+        <p class="muted" style="font-size:.92rem">Le nez, la relation, l'instinct de prod. Fille de producteur — c'est dans le sang.</p>
+        <ul>
+          <li>Repérage terrain & sélection des talents</li>
+          <li>Relation artistes, négociation, signatures</li>
+          <li>Lien diffuseurs (ciné, séries, plateformes)</li>
+          <li>Direction artistique & image de marque</li>
+          <li>Réseau familial dans l'audiovisuel</li>
+        </ul>
+      </div>
+      <div class="member reveal d3">
+        <div class="role">Co-fondateur · Celui qui fait tout</div>
+        <h3>Martin</h3>
+        <p class="muted" style="font-size:.92rem">La structure, la data, les outils. Tout ce qui ne fait pas rire mais fait tourner la boîte.</p>
+        <ul>
+          <li>Outils internes, CRM & suivi des talents</li>
+          <li>Modèle économique & prévisionnel</li>
+          <li>Site, présence en ligne & automatisations</li>
+          <li>Cadre juridique, contrats & administratif</li>
+          <li>Veille data sur le marché & sourcing structuré</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="text-align:center">Conclusion</p>
+    <h2 class="serif reveal d1">Le prochain grand<br>nom de l'humour<br>ne le sait <em>pas encore.</em></h2>
+    <p class="lead reveal d2">Nous, on a un plan pour le trouver avant tout le monde.</p>
+    <a href="#pitch" class="cta reveal d2" style="align-self:center">Revoir le pitch ↑</a>
+    <p class="disclaimer reveal d3">Ce business plan est à 50 % une déclaration d'amour entrepreneuriale et à 50 % une blague entre amis — mais les chiffres, le marché et la stratégie, eux, sont parfaitement sérieux. La seule variable non maîtrisée reste l'humour des talents. Et la disponibilité de Lucie entre le 14 et le 30 juin.</p>
+  </div>
+</section>
+
+<footer>
+  Vales Production · Business Plan 2026 · fait avec sérieux et un peu d'humour par <span class="lm">Martin</span> pour <span class="lm">Lucie</span>
+</footer>
+
+<script>
+/* ---------- DATA : comedy clubs ---------- */
+const clubs=[
+  {n:"Madame Sarfati Comedy Club",a:"49 rue Berger · 75001",arr:"1ᵉʳ",d:"Le club imaginé par Fary, scénographié par JR. Du mercredi au dimanche, 4 artistes par plateau, salle intimiste ~120 places. Programmation tenue secrète — donc effet de surprise garanti pour repérer du talent en création.",t:["Mer→Dim","Premium","~120 places"]},
+  {n:"Le Comedy Club (Jamel)",a:"42 bd Bonne Nouvelle · 75010",arr:"10ᵉ",d:"L'institution depuis 2008, ancien cinéma reconverti. Pépinière historique d'artistes en devenir, scène mythique et carnet d'adresses inégalé. Le point de départ de quasiment toute une génération.",t:["Institution","Pépinière","Stand-up"]},
+  {n:"Paname Art Café",a:"14 rue de la Fontaine au Roi · 75011",arr:"11ᵉ",d:"Ouvert toute la journée, scène quasi quotidienne, dîner-comedy. Le « Labo » forme gratuitement de nouveaux talents : terrain idéal pour repérer des bruts de décoffrage. Participation au chapeau.",t:["Tous les soirs","Open mic","Labo talents"]},
+  {n:"La Scène Barbès",a:"11 rue d'Oran · 75018",arr:"18ᵉ",d:"Successeur du Barbès Comedy Club, lancé par Shirley Souagnon. Plateau phare (la Barbès Comedy Night) + scène ouverte « La Nouvelle Vague » dédiée aux nouveaux talents. Catégorie à part.",t:["Plateau + open mic","Nouvelle Vague"]},
+  {n:"Le Fridge Comedy Club",a:"164 rue Saint-Denis · 75002",arr:"2ᵉ",d:"Scène ouverte tous les week-ends à 15h45 : une dizaine d'artistes, 5 min chacun. L'un des meilleurs endroits pour voir des talents tout frais s'essayer au ring. Inscriptions via Instagram.",t:["Week-ends","Open mic","5 min/artiste"]},
+  {n:"The Joke",a:"37 rue Quincampoix · 75004",arr:"4ᵉ",d:"Ouvert en 2022 par Baptiste Lecaplain. Décor néons bleus, programmation ultra-variée : soirées à 5 €, open mic, compétitions de stand-up, shows en anglais. Décrit comme l'un des plus beaux clubs de la capitale.",t:["Jeu→Dim","Open mic","Compétitions"]},
+  {n:"Marco Polo Comedy Club",a:"Quartier Odéon · 75006",arr:"6ᵉ",d:"Fondé en 2018, sous l'aile de Jamel Debbouze. Mélange de stars confirmées et de futurs stand-upers. Bon endroit pour voir des talents déjà un peu rodés franchir un palier.",t:["Confirmés + émergents"]},
+  {n:"Jardin Sauvage",a:"rue Boulle · 75011",arr:"11ᵉ",d:"Comedy club façon speakeasy, au sous-sol du restaurant Caravana, décor jungle. 5–6 humoristes par soir, soirées à thèmes (actu, +18) et deux rendez-vous open mic par semaine pour découvrir les talents de demain.",t:["Speakeasy","Open mic x2/sem"]},
+  {n:"Le Republik (DebJam)",a:"Grands Boulevards · 75009",arr:"9ᵉ",d:"Le DebJam Comedy Club : scène ouverte de référence pour tester ses sketchs, à ne pas confondre avec la troupe du Jamel Comedy Club. Lieu de rencontre entre comédiens, ambiance laboratoire.",t:["Open mic","Labo"]},
+  {n:"Chinchman Comedy Club",a:"Café de Paris · Ménilmontant · 75020",arr:"20ᵉ",d:"L'une des scènes ouvertes les plus accessibles de Paris, le lundi : ~18 artistes par soir. Filtrage léger, donc idéal pour voir un maximum de profils différents en une seule soirée. A formé beaucoup de comiques actuels.",t:["Lundi","~18 artistes","Très ouvert"]},
+  {n:"Le Fieald",a:"Faubourg-Montmartre · 75009",arr:"9ᵉ",d:"La plus ancienne scène ouverte de Paris, un « SNL à la française » chaque dimanche à 20h30. 7 artistes tirés sans audition une heure avant, 5 min libres chacun. Le hasard comme révélateur de talent.",t:["Dimanche 20h30","SNL FR","Sélection surprise"]}
+];
+
+const list=document.getElementById('clublist');
+clubs.forEach(c=>{
+  const t=c.t.map(x=>`<span class="tag">${x}</span>`).join('');
+  const el=document.createElement('div');
+  el.className='club reveal';
+  el.innerHTML=`<div class="club-head"><div><div class="arr">${c.arr} ARR.</div><h3>${c.n}</h3><div class="addr">${c.a}</div></div><div class="chev">+</div></div>
+    <div class="det"><p>${c.d}</p>${t}</div>`;
+  el.addEventListener('click',()=>el.classList.toggle('open'));
+  list.appendChild(el);
+});
+
+/* ---------- DATA : calendar ---------- */
+const pre=[
+  ["Sam 7 juin","Soirée surprise de lancement","Le coup d'envoi de Vales Production — on lance la machine"],
+  ["Dim 8 juin","Le Fieald 20h30","Sélection surprise façon SNL — observer la prise de risque"],
+  ["Lun 9 juin","Chinchman — Café de Paris","Marathon : ~18 artistes en une soirée, volume maximal"],
+  ["Mer 11 juin","Jardin Sauvage","Open mic en speakeasy — ambiance & nouveaux noms"],
+  ["Ven 13 juin","Paname Art Café","Labo & dîner-comedy — derniers repérages avant la pause"]
+];
+const post=[
+  ["Mar 1 juil","Le Republik (DebJam)","Reprise — laboratoire, retrouver les talents notés en juin"],
+  ["Jeu 3 juil","Madame Sarfati","Plateau premium — repérer les profils proches du « niveau pro »"],
+  ["Sam 5 juil","Le Comedy Club (Jamel)","Soirée pépinière — carnet d'adresses & talents en devenir"],
+  ["Dim 6 juil","Le Fridge — open mic 15h45","Scouting brut : 10 artistes, 5 min chacun"],
+  ["Mar 8 juil","The Joke","Compétition de stand-up — voir qui sort du lot sous pression"],
+  ["Jeu 10 juil","Marco Polo Comedy Club","Talents rodés — évaluer le passage de palier"],
+  ["Sam 12 juil","La Scène Barbès — Nouvelle Vague","Scène nouveaux talents — shortlist finale"],
+  ["Sem. 14–18 juil","Débrief & signatures","Bilan campagne, premiers contrats d'exclusivité, prép. tournée province"]
+];
+function fillCal(id,rows){
+  const c=document.getElementById(id);
+  rows.forEach(r=>{
+    const d=document.createElement('div');d.className='cal-row';
+    const date=r[0].split(' ');
+    d.innerHTML=`<div class="cal-date">${date.slice(1).join(' ')}<span>${date[0]}</span></div>
+      <div class="cal-ev"><b>${r[1]}</b><span>${r[2]}</span></div>`;
+    c.appendChild(d);
+  });
+}
+fillCal('cal-pre',pre);fillCal('cal-post',post);
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
